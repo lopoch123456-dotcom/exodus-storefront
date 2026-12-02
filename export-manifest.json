@@ -1,5 +1,5 @@
 {
-  "date_vancouver": "2026-11-25",
+  "date_vancouver": "2026-12-01",
   "source": "Current native Shopify theme",
   "pages": 56,
   "approved_theme_media": 95,
@@ -24,7 +24,7 @@
     {
       "path": "docs/404.html",
       "bytes": 8883,
-      "sha256": "e960cf64cba69923a5222fc79f69a747967b3524d8ee0b0b1ccd9d10cf51026e"
+      "sha256": "adb753992ebc8f12eea094cece6f97f6e0966d69b21b1897c37bd88861f874ba"
     },
     {
       "path": "docs/assets/archive-black-set-ai-v1.jpg",
@@ -569,42 +569,42 @@
     {
       "path": "docs/cart/index.html",
       "bytes": 8940,
-      "sha256": "9c42d300e633eab2605ae01c276b627e7f95cde1f78c136d8019cbd88ebb5215"
+      "sha256": "f1febfbb5e8ebbe03d5820d2662f9374866c03599529cf0625b0cf5a7fd09b14"
     },
     {
       "path": "docs/collections/all/index.html",
       "bytes": 32670,
-      "sha256": "f7c0b5d545df3853ec31bbfff65bd0fbd3227066ee64923d85d59cd4bab82bf4"
+      "sha256": "54f5df0cf8d0de2bca37b6e9e53fc86bcb6cf7feda30a1b3c34afc1a55733d43"
     },
     {
       "path": "docs/index.html",
       "bytes": 20367,
-      "sha256": "0d8eeb7a616c66f54ae1a4bc38f92d21b35d2be214bc9ccf32d088a46686cedb"
+      "sha256": "28df21dde05a4ca1952e8061b9db8c2db27024fe97240b1757ccd97bc44c3783"
     },
     {
       "path": "docs/pages/about/index.html",
       "bytes": 9197,
-      "sha256": "d5c31e0523d9778a74573e9209bea6e3e192ca3567a5acde8d132f7009ecb002"
+      "sha256": "5822da7daee552feab9a1cab51400b2d7b55540aa5e04f0b6c0b73566a040350"
     },
     {
       "path": "docs/pages/contact/index.html",
       "bytes": 9444,
-      "sha256": "0a7006b4ba1aa49eece51957cdadc220610ac707646b3d3b627b31dc8e8b32de"
+      "sha256": "161776874d79a7225379545da5c916486779faefcc3a368fee4b8ef041ec2cd6"
     },
     {
       "path": "docs/pages/lookbook/index.html",
       "bytes": 13083,
-      "sha256": "28f32495c6f79700b807c7b3850c07b9b4ce288dab3f7ad1c96242bacab72676"
+      "sha256": "ce1b18a0f2241d2ba7dd50d4161750d947c667a24476c697d11dd66fdf5e5f9e"
     },
     {
       "path": "docs/pages/product-notes/index.html",
       "bytes": 12868,
-      "sha256": "1c61489a55979e31a316e16018342c606ca642d6d0240cc69d4bdd89d93c8202"
+      "sha256": "498cfabd4ab4da8fcbc1f6cbd8b22e9c634ef393d2da68359911fbf094143642"
     },
     {
       "path": "docs/pages/sample-notes/index.html",
       "bytes": 10051,
-      "sha256": "43ee012c959b30ee7fd5878499790b4bba9545584c11f8f992ee699160b06993"
+      "sha256": "b319f1e24dba3142e598a126a13b3ad560aea3f5e5715a10c6cd15d794ad11ed"
     },
     {
       "path": "docs/preview-only.js",
@@ -614,92 +614,92 @@
     {
       "path": "docs/products/archive-a/index.html",
       "bytes": 13753,
-      "sha256": "39d2f4267daed74b4f1bb785c9622b5801be90c12f14f22651355c4aae6c00b9"
+      "sha256": "636ecc0a171786003a0e89c0d5c21f0138898e1888399cb701d5a17f596806a5"
     },
     {
       "path": "docs/products/archive-ab/index.html",
       "bytes": 13600,
-      "sha256": "03c533414c0b605d7eecb49547da97c71906dd1e24a5aaa5748e342714af48fc"
+      "sha256": "1a76bcee66ffd45381d763a48bab28f47580ff3b0c64b32cd1076cdbb8d7e1ac"
     },
     {
       "path": "docs/products/archive-cb/index.html",
       "bytes": 13494,
-      "sha256": "257a63ce70d32753ce18f5426862ffabdc37e106d808f55a68a0dcb0b17b5d3a"
+      "sha256": "584513961638438b383284c024685af094dbad491988e7c8d502089cf2a489a0"
     },
     {
       "path": "docs/products/archive-cream-pink-shorts/index.html",
       "bytes": 12878,
-      "sha256": "7141fbb1e82d48eff4d5a5197aa1d7bab1d84bb03c831fc5823395eafd62b26a"
+      "sha256": "bf593dc7f22e109b95310f8ebf6d6264e8a04220bb3f3cab9f6c006e151492f2"
     },
     {
       "path": "docs/products/archive-d/index.html",
       "bytes": 13584,
-      "sha256": "dbe921d5f24cc16f96929ae197b1778c2d1306034d8b740d1e7ce575370b8c83"
+      "sha256": "0d31813b02099e276e9bcda072d028b6f642f060230f5898e7eb1a492ef6977f"
     },
     {
       "path": "docs/products/archive-db/index.html",
       "bytes": 13612,
-      "sha256": "dd044020e4a667b4efcdc9d44bee16f1b11218c5274a9b1aed1b6303728e953e"
+      "sha256": "ad17b7094d7bf596992c093abfc47c9e4b87bc352221449242e2acb9b0cf5cec"
     },
     {
       "path": "docs/products/archive-eb/index.html",
       "bytes": 13708,
-      "sha256": "63a4f6dc55fe9fce02edd4c1f6b31be326ef665548523dc3f3f110faf6a3d638"
+      "sha256": "ad12bddc4a6dc4a4dc2ccb6941b7413bb89e8a84a1b144100760f2b302236873"
     },
     {
       "path": "docs/products/archive-g/index.html",
       "bytes": 13321,
-      "sha256": "7f036bd4e9ccdad6a90cdd3c0e68c7668e9743a66e70377deb28a5995588d829"
+      "sha256": "874be09cc909c0a5e03658c889a31d3ed6054baa162dfa6ca73dcbf4712727bc"
     },
     {
       "path": "docs/products/archive-i/index.html",
       "bytes": 13285,
-      "sha256": "988b789b85490be6c7d1c22775fc21e36a361b9cb301035e7fe5a0476fb6b540"
+      "sha256": "719b499c56f0248ef4954b7a10515e173d1c7fdec1f9582e905a85d17a02f864"
     },
     {
       "path": "docs/products/archive-j/index.html",
       "bytes": 13273,
-      "sha256": "984255a42dcf490fb82b02b48ef8efc8f5066ac578102e97dfad5b35ad35589d"
+      "sha256": "49c4573d78815a3ca590272e2ec1af8c87bc2a79ab0326d98423c8c98a82ab18"
     },
     {
       "path": "docs/products/decalogue-waffle-henley/index.html",
       "bytes": 17013,
-      "sha256": "aead125b73f801a51656d4e2f5d76bd10f093c53437079bc4f89e9c4bae70eff"
+      "sha256": "7ad988bdcff746e6a4d557e80803cd691364a48bf913d00082463d0823586f44"
     },
     {
       "path": "docs/products/flame-graphic-white-t-shirt/index.html",
       "bytes": 12786,
-      "sha256": "812ab58c7245066bd4b3a08b6d7c377c29353372e5cdfe132f514bb23246eedc"
+      "sha256": "47783732f356304a3758c5b5d2f29b48a42c9d6b3be2b6e36f408dab6e112996"
     },
     {
       "path": "docs/products/floral-zip-hoodie/index.html",
       "bytes": 13677,
-      "sha256": "882c484d9e333412f2b596c8ab1d3cae744bb0e45b994d7a497a7b8f98f161c1"
+      "sha256": "66c8d36a2dda306882b3a3f5c309377fd1c3819731f10ae60e9e68a9da0b6966"
     },
     {
       "path": "docs/products/graphic-black-shorts/index.html",
       "bytes": 15616,
-      "sha256": "92c10ffcf0d1ea0e3eb77c62f12923ea9054991f28147c577d1b5896a4eef7ec"
+      "sha256": "8ed3fc7ed140b2de4c019b86e38db2806f611bdbb469f8a88c4e1baa66a201db"
     },
     {
       "path": "docs/products/graphic-denim-trousers/index.html",
       "bytes": 14868,
-      "sha256": "e26919f13b34ba477986f7a51101152049bb803f4a2849ea6ce37fb2af114250"
+      "sha256": "64f14a2a50ce861d89f1e3947da06aacae40846d53d4d652343545c9680a9627"
     },
     {
       "path": "docs/products/graphic-polo-shirt/index.html",
       "bytes": 15005,
-      "sha256": "851adcd62de45d6aab90d662973cf7b0715fe76701d40a6e3f6df6fd278090bf"
+      "sha256": "b1d4d4174b1a30b34418d1750ce7f4fa4064b204e0d1c20e13646b73ac9a9d01"
     },
     {
       "path": "docs/products/pink-wordmark-t-shirt/index.html",
       "bytes": 14104,
-      "sha256": "d035515547845299b3565e2a2994480a62b86364e2240c341aca5cc93e3bea88"
+      "sha256": "12d040d027d5c5febdb61121cd40919616062d763c09a7ecf066a2a5fda9eebb"
     },
     {
       "path": "docs/products/rhinestone-shorts/index.html",
       "bytes": 13948,
-      "sha256": "aae992c3a1b4f92c1315722d33af47fccf4b467a5d148a970ddbbff8a873470d"
+      "sha256": "5d5e8eb70e5eebe72b934d8d25dbfd27ebff685021dd11d33991ec89df1c1adc"
     },
     {
       "path": "docs/robots.txt",
@@ -709,147 +709,147 @@
     {
       "path": "docs/search/index.html",
       "bytes": 32935,
-      "sha256": "1982b26fb47cd3b284e0f85ea2010bddc68d32e73d2014d72ea1287eda03678b"
+      "sha256": "073ebc35e0f5b76a63559e70bf119d976f6388c7d1abc271cedc0bfcc9b840ff"
     },
     {
       "path": "docs/zh-cn/404.html",
       "bytes": 8869,
-      "sha256": "90a0ef6145831e967050d5c1c0aac045dcf1c9ebdfce6f9d2193731466bca7c7"
+      "sha256": "7a7c55d91b4d8ad17526540e52fbb8f06ac63fac458a3f4bed3ca4510dff2a4e"
     },
     {
       "path": "docs/zh-cn/cart/index.html",
       "bytes": 8906,
-      "sha256": "c41ac738d78c3dec32894c4e0efdb684cd0e81e623398ec237af7feedb6fd891"
+      "sha256": "7c79df086652125b74644026918dfe325ea3848824c326af00c3ffbbf4456116"
     },
     {
       "path": "docs/zh-cn/collections/all/index.html",
       "bytes": 32549,
-      "sha256": "c1cd7cf981d79aba091f2816b34ffc8f5c0288cac6ff17e80acf24b42e973ade"
+      "sha256": "d078ef9256043b7af90b363e6999bb4e4412590df3681e34678d852f4b1bf8d3"
     },
     {
       "path": "docs/zh-cn/index.html",
       "bytes": 20275,
-      "sha256": "b459bba5bbc6e44e8d009a83a25a9dad466baf64c9477f346848239ce6eb6897"
+      "sha256": "c2a1d934da8b88890f15ce074630d8a8079a4d8f70d21af00f73214f3b00ba8f"
     },
     {
       "path": "docs/zh-cn/pages/about/index.html",
       "bytes": 9108,
-      "sha256": "cba32a9d773eb7e2065df7656ba341d6913afb05a44da615849ef7c0ec55277a"
+      "sha256": "855da310782ce26b1516bde739a2ef67692921a2c1ac38f35476cd32fcf1a578"
     },
     {
       "path": "docs/zh-cn/pages/contact/index.html",
       "bytes": 9416,
-      "sha256": "a896cda539aa92807c10efe628f1d5bc17ddb665df3ec4ecec89447a7f266ad0"
+      "sha256": "d78d2df0c0a5dbcc7710a7a28908474494e9340b723ae8b9ea3b5660d77ff43f"
     },
     {
       "path": "docs/zh-cn/pages/lookbook/index.html",
       "bytes": 12975,
-      "sha256": "3b406259ea3cb08cc3342c043586f83e898a5569c021c19d39062ea1247f2ab1"
+      "sha256": "85c72a3680b3fc86ad1cb4279bf01d2c9b2afb47ae1b615a9cdea5c725955d74"
     },
     {
       "path": "docs/zh-cn/pages/product-notes/index.html",
       "bytes": 12745,
-      "sha256": "6edafeec5bfde12b565f1230d70eb68f3308431e0b9aa2bc67e67a04cc5fc42c"
+      "sha256": "3a49da1e40036fa142c6d909a9c511da5b11b539c701ff729d0e71bba1582a1c"
     },
     {
       "path": "docs/zh-cn/pages/sample-notes/index.html",
       "bytes": 10002,
-      "sha256": "7c7491a2cf6b61511b1b7fbe8903ae90a96a99c2107590206f937a675245156a"
+      "sha256": "765d90d5b348f3556a0f4d3c6a60488fb502f0fa65082d1256cab477235d55e4"
     },
     {
       "path": "docs/zh-cn/products/archive-a/index.html",
       "bytes": 13648,
-      "sha256": "58a648b422a9ea23e6b29213e1d0c50739efbd11cd32a2262efb183feb82b2b7"
+      "sha256": "351a7cb7802c7a488b7998db2ea7bffabe4257e9b77a58c246c3ff34d0af60a9"
     },
     {
       "path": "docs/zh-cn/products/archive-ab/index.html",
       "bytes": 13480,
-      "sha256": "e4ae65b95ef9440a3ba299429976bde06f378e19a633f30b044e84e596679f0a"
+      "sha256": "0a5414372e8c85d22a3e54dc64f7d90dc72ac51c3cf9aeba33f264d037a4d108"
     },
     {
       "path": "docs/zh-cn/products/archive-cb/index.html",
       "bytes": 13383,
-      "sha256": "43822e48883423fd97a53047d8f8397518bcc84aeae53f773b0d2563bfe613c4"
+      "sha256": "9dd099f73de4df45c9e808302d6ea2e91095c2b3f154c770ed908ef946cffc47"
     },
     {
       "path": "docs/zh-cn/products/archive-cream-pink-shorts/index.html",
       "bytes": 12788,
-      "sha256": "52c30014b03989f650fd99c814a35e5c948e3bb3f131b748c4cb45da47bcacfe"
+      "sha256": "2489b21131d89fa1c9a142dd835dbed8a2151e93e1212ea25c18b4b2a024e7cc"
     },
     {
       "path": "docs/zh-cn/products/archive-d/index.html",
       "bytes": 13416,
-      "sha256": "f7005ec80ac76b088e07a2aaacdfa7605f017a50a86aba8866a79068a798f0c7"
+      "sha256": "d2b1f97dc9489f8aab795e23b716223b051dc25208ce0d76ed1b72101e6d4dc5"
     },
     {
       "path": "docs/zh-cn/products/archive-db/index.html",
       "bytes": 13444,
-      "sha256": "ea7786e9afd11d97942161a738d3b59b63aa1236d2eb04660ed63d7ce60998ca"
+      "sha256": "4aea225ced71456980b6c536f685db602c1142f608d17d6e0cd9f596020bbf56"
     },
     {
       "path": "docs/zh-cn/products/archive-eb/index.html",
       "bytes": 13504,
-      "sha256": "8e3dbf606d3e9a1df49c645b14a46ea40eb13012bc024bbd904976cd64d2145b"
+      "sha256": "dbe28bac9149f1b8c4573afd4c008639cc5384ce03eb463e6ef427a97817c42b"
     },
     {
       "path": "docs/zh-cn/products/archive-g/index.html",
       "bytes": 13163,
-      "sha256": "d7add5d265429bcd00c9f424bd61606090d3c5a9dd65bf77db2b9db07fad9f90"
+      "sha256": "171658ccfc595a44e319508036d947d8ebfb39b4d51b8828897ed882e54a943a"
     },
     {
       "path": "docs/zh-cn/products/archive-i/index.html",
       "bytes": 13163,
-      "sha256": "a30c56c3b0b6ffbdfc0109b36ddb1bfcab36142eb9720826df41cf21b605d62f"
+      "sha256": "1c1f2580542265252941752012672470119b7baacdb3e65b6b93d6209ec6e62a"
     },
     {
       "path": "docs/zh-cn/products/archive-j/index.html",
       "bytes": 13163,
-      "sha256": "d648ba224bb992c89c1b3054da65356fd35cbbf756c5eaeebdce4d17de39d57f"
+      "sha256": "7b59686559eae7384c9707c536bcd6b05f67bd8754447b40e9d925fa87d6fe50"
     },
     {
       "path": "docs/zh-cn/products/decalogue-waffle-henley/index.html",
       "bytes": 16756,
-      "sha256": "5e114930778e7922b9be20390380073a50456f48bfd5851f7c534ed63299c0e4"
+      "sha256": "1b4ad9f9dd1c530089904fc3479a7ed57097f06703b00ad873e76bd5c3cc7bfc"
     },
     {
       "path": "docs/zh-cn/products/flame-graphic-white-t-shirt/index.html",
       "bytes": 12526,
-      "sha256": "e1008048f67332f80cf7a45fc1592a6b03868ecbfdd987bd3227d488ba9c748b"
+      "sha256": "64c9951905c0c3a9240e4a29be39789bc232fe103e9dbbe9ee9a1df46a4daa2d"
     },
     {
       "path": "docs/zh-cn/products/floral-zip-hoodie/index.html",
       "bytes": 13553,
-      "sha256": "58313884c5cc660e03c516037a92d29f4291f9a788ec9b92b7228d3a67b07c95"
+      "sha256": "f380b55f4bcdd83a2cdc4741a28ae709923c01dbdad8e074b92e824ce3f5cb32"
     },
     {
       "path": "docs/zh-cn/products/graphic-black-shorts/index.html",
       "bytes": 15328,
-      "sha256": "d484b9217f735abc2d6a361ba666084a41430492954d4795f19c31212b5e4a9e"
+      "sha256": "14a23cdaeea4b89c741253bc5a012983003b859972412281d966e7332f97f212"
     },
     {
       "path": "docs/zh-cn/products/graphic-denim-trousers/index.html",
       "bytes": 14749,
-      "sha256": "69cbb0bb9e1720f0cf91d918e86eb96628bbc7bf30b329f4b636d6dc32ac4bf1"
+      "sha256": "74e8e5a229dc469110e00064bbbf741165c4f5b25215cb09bc0c48d056bc5b25"
     },
     {
       "path": "docs/zh-cn/products/graphic-polo-shirt/index.html",
       "bytes": 14703,
-      "sha256": "ff06fb092b5c820ac884badac2fece13dfb6d172b7f78248df7479ffe3a49833"
+      "sha256": "eb16103496a793abaf51084e818a75f2d4a3ba6cb4bf1f86a32cfde274b68938"
     },
     {
       "path": "docs/zh-cn/products/pink-wordmark-t-shirt/index.html",
       "bytes": 13941,
-      "sha256": "238f146e798c5e09e5b0dbc451aeab3d6b1c03fcf09f3736285b8452bbbfc0b1"
+      "sha256": "ae8ae3ee01a7c94246924d95df76fb03fdf947f7b0783f76d25378e972a32a5e"
     },
     {
       "path": "docs/zh-cn/products/rhinestone-shorts/index.html",
       "bytes": 13720,
-      "sha256": "91ff9e608eba7bd9b6811ab5b6cdd2834b44cdd05770b9511e54211eb771a00c"
+      "sha256": "7793acec7cfd832e3a399ee866ad279546a1528ae7581498fa8624a4651fab0b"
     },
     {
       "path": "docs/zh-cn/search/index.html",
       "bytes": 32827,
-      "sha256": "8c031b1bedbec085d0d657e75b58376df4c0548923d23922f019530480a2fea0"
+      "sha256": "5009a707776afd525a5216b9ce9f48c586781d50c7da05c6b21e25c8411f113e"
     },
     {
       "path": "README.md",
@@ -1533,8 +1533,8 @@
     },
     {
       "path": "theme/snippets/product-card.liquid",
-      "bytes": 2116,
-      "sha256": "b2492def860c9e65a1fad8e25ab2dd6c7bbc1fdb2559048cd9b1af22e28f83be"
+      "bytes": 1132,
+      "sha256": "01b3058d7538411a4df82eeda422e58f0bde5c540551d4a5d98076ae17a19040"
     },
     {
       "path": "theme/snippets/product-gallery-image.liquid",
