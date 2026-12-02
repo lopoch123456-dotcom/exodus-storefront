@@ -1,4 +1,4 @@
-"""Export the current approved native theme and static preview, then optionally push."""
+"""Prepare the approved native theme and static preview locally. Owner commits and pushes manually."""
 from pathlib import Path
 import argparse,hashlib,json,re,shutil,subprocess,tempfile
 from datetime import datetime
@@ -6,7 +6,6 @@ from zoneinfo import ZoneInfo
 parser=argparse.ArgumentParser()
 parser.add_argument('--source',default=str(Path.home()/'Desktop/exodus'))
 parser.add_argument('--repo',default=str(Path.home()/'Documents/GitHub/exodus-storefront'))
-parser.add_argument('--push',action='store_true')
 args=parser.parse_args()
 source=Path(args.source).resolve()
 repo=Path(args.repo).resolve()
@@ -95,8 +94,9 @@ Shopify integration and acceptance; this publication does not claim live commerc
 
 The authorized daily Exodus development task exports from the local working source:
 C:/Users/geige/Desktop/exodus
-into C:/Users/geige/Documents/GitHub/exodus-storefront, then commits and pushes
-with tools/sync-github.py --source <source> --repo <checkout> --push.
+into C:/Users/geige/Documents/GitHub/exodus-storefront as uncommitted local files.
+Run tools/sync-github.py --source <source> --repo <checkout> to prepare only.
+The owner reviews, commits and pushes manually. The script never stages, commits or pushes.
 Only the native theme and approved preview assets are exported. Raw originals,
 retired model media, private reports, mail receipts, ZIP archives and dependencies
 are not included. The exporter checks the approved media SHA list and strips test
@@ -120,11 +120,4 @@ Never force-push or commit credentials.
 if not (repo/'.git').exists():
     run(['git','init','-b','main'],repo)
     run(['git','remote','add','origin',expected_remote],repo)
-run(['git','add','--','theme','docs','tools','README.md','.gitignore','.gitattributes','export-manifest.json'],repo)
-diff=subprocess.run(['git','diff','--cached','--quiet'],cwd=repo)
-if diff.returncode==1:
-    run(['git','commit','--quiet','-m','Update Exodus theme and preview '+manifest['date_vancouver']],repo)
-elif diff.returncode!=0: raise RuntimeError('Git diff failed')
-if args.push:
-    run(['git','push','--set-upstream','origin','main'],repo)
-print(json.dumps({'repo':str(repo),'pages':pages,'approved_media':assets,'files':len(files),'pushed':args.push}))
+print(json.dumps({'repo':str(repo),'pages':pages,'approved_media':assets,'files':len(files),'prepared_locally':True,'staged':False,'committed':False,'pushed':False}))

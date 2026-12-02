@@ -16,8 +16,9 @@ Shopify integration and acceptance; this publication does not claim live commerc
 
 The authorized daily Exodus development task exports from the local working source:
 C:/Users/geige/Desktop/exodus
-into C:/Users/geige/Documents/GitHub/exodus-storefront, then commits and pushes
-with tools/sync-github.py --source <source> --repo <checkout> --push.
+into C:/Users/geige/Documents/GitHub/exodus-storefront as uncommitted local files.
+Run tools/sync-github.py --source <source> --repo <checkout> to prepare only.
+The owner reviews, commits and pushes manually. The script never stages, commits or pushes.
 Only the native theme and approved preview assets are exported. Raw originals,
 retired model media, private reports, mail receipts, ZIP archives and dependencies
 are not included. The exporter checks the approved media SHA list and strips test
