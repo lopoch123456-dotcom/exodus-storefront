@@ -573,13 +573,13 @@
     },
     {
       "path": "docs/collections/all/index.html",
-      "bytes": 32904,
-      "sha256": "940c261e0e4701864412fee7db91560da6f6d5d00d9ebe19d3e8a04434441a23"
+      "bytes": 31968,
+      "sha256": "54ad3e983da2b693c34d7146ad22ac807c96e60a16b7b69856fbbbfadb75bf29"
     },
     {
       "path": "docs/index.html",
-      "bytes": 20405,
-      "sha256": "d2ce8e424c0da9115586b6db47c14466d2b8bb7e113ce298c91f27923fbcaba8"
+      "bytes": 20201,
+      "sha256": "3c0f797063d95d940d5042342ac95e13148de75c9fe5d221071e9d49609dce5f"
     },
     {
       "path": "docs/pages/about/index.html",
@@ -708,8 +708,8 @@
     },
     {
       "path": "docs/search/index.html",
-      "bytes": 33169,
-      "sha256": "499400219702326d386242cb99bd289e447e31ff0446a1121dd029111f2eaa9c"
+      "bytes": 32233,
+      "sha256": "e4ce0667b71c17645f7fdec1cf071d83a9f4585d21f83dd16f359fd706842625"
     },
     {
       "path": "docs/zh-cn/404.html",
@@ -723,13 +723,13 @@
     },
     {
       "path": "docs/zh-cn/collections/all/index.html",
-      "bytes": 32810,
-      "sha256": "a6190299d793f548d34d96f35ffb4675851cc25eed7696a1d8d1adfb500dfe43"
+      "bytes": 31910,
+      "sha256": "72d2d065e80e19f70c97dc0a235750ca041da4fb32c9fcaec5b7867d364046b8"
     },
     {
       "path": "docs/zh-cn/index.html",
-      "bytes": 20313,
-      "sha256": "52a8621552840de571fd1b4c126faf733cd6ce94c7093635bda9c08aa8b6f755"
+      "bytes": 20117,
+      "sha256": "855749e6c6e32a140f99e9bb1961f3047c8fd0647af010a68be13e166bb9c658"
     },
     {
       "path": "docs/zh-cn/pages/about/index.html",
@@ -848,8 +848,8 @@
     },
     {
       "path": "docs/zh-cn/search/index.html",
-      "bytes": 33088,
-      "sha256": "5d3d2685a580d4fe7d756bca04aefd5352ea162b68800177a3c55d685445ee9d"
+      "bytes": 32188,
+      "sha256": "c79bcc5a4df00824bcac6c1e86f7cbc2712e84770c161ddf919211dd38cda89f"
     },
     {
       "path": "README.md",
@@ -1558,8 +1558,8 @@
     },
     {
       "path": "theme/snippets/sample-grid-card.liquid",
-      "bytes": 1881,
-      "sha256": "c819b1c856518d2132817c16f06a7629d209bf47e1b4980ba6a2c49c2b73dff5"
+      "bytes": 1971,
+      "sha256": "508a0e3bb84522f35aa64488bd5145b69204ccf5a5c6c33415984e551e6e89e5"
     },
     {
       "path": "theme/snippets/sample-grid.liquid",
