@@ -10,7 +10,7 @@
       <p data-preview-status role="status"></p>
     {% endform %}
   </div></div>
-  <div class="footer-links"><a href="{{ routes.all_products_collection_url }}">{{ 'ui.collection' | t | escape }}</a><a href="{{ routes.root_url }}pages/lookbook">{{ 'ui.journal' | t | escape }}</a><a href="{{ routes.root_url }}pages/about">{{ 'ui.about' | t | escape }}</a><a href="{{ routes.root_url }}pages/contact">{{ 'ui.contact' | t | escape }}</a>{% for policy in shop.policies %}{% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}</div>
+  <div class="footer-links"><a href="{{ routes.all_products_collection_url }}">{{ 'ui.collection' | t | escape }}</a><a href="{{ routes.root_url }}pages/lookbook">{{ 'ui.journal' | t | escape }}</a><a href="{{ routes.root_url }}pages/about">{{ 'ui.about' | t | escape }}</a><a href="{{ routes.root_url }}pages/contact">{{ 'ui.contact' | t | escape }}</a><a href="https://www.instagram.com/exodusgocrazy/" target="_blank" rel="noopener noreferrer">Instagram @exodusgocrazy ↗</a>{% for policy in shop.policies %}{% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}</div>
   <img class="footer-brand-mark" src="{{ 'brand-emblem-original.png' | asset_url }}" width="44" height="38" alt="" loading="lazy"><div class="footer-wordmark" aria-hidden="true">EXODUS</div><div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span><span>{{ 'ui.independent' | t | escape }}</span><a href="#MainContent">{{ 'ui.back_top' | t | escape }}</a></div>
 </footer>
 {% schema %}
