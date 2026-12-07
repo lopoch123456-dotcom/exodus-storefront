@@ -97,7 +97,7 @@
  document.addEventListener('click',event=>{
   const item=event.target.closest('[data-view-image]');
   if(!item||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||(event.button!=null&&event.button!==0))return;
-  const gallery=item.closest('[data-product-gallery]');
+  const gallery=item.closest('[data-product-gallery]')||item.closest('[data-image-gallery]');
   items=gallery?[...gallery.querySelectorAll('[data-view-image]')]:[item];
   items=items.filter(entry=>entry.dataset.viewImage);
   index=items.indexOf(item);if(index<0)return;
@@ -124,7 +124,8 @@
   if(rotate)rotate.disabled=true;
   viewer.setAttribute('aria-busy','false');
   const target=items[index]?.isConnected?items[index]:opener;
-  target?.focus({preventScroll:true});
+  // Editorial photos may be further down the page after browsing the group.
+  target?.focus({preventScroll:!target.closest('[data-image-gallery]')});
   items=[];opener=null;
  });
 })();

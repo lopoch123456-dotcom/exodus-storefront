@@ -3,6 +3,60 @@ from pathlib import Path
 import argparse,hashlib,json,re,shutil,subprocess,tempfile
 from datetime import datetime
 from zoneinfo import ZoneInfo
+def validate_prepared_checkout(checkout, status_bytes):
+    """Accept only unchanged, hash-verified previous exporter output."""
+    managed_dirs = {'theme', 'docs', 'tools'}
+    managed_files = {'README.md', '.gitignore', '.gitattributes'}
+    manifest_path = checkout/'export-manifest.json'
+    if not manifest_path.exists():
+        if status_bytes or any((checkout/name).exists() for name in managed_dirs|managed_files):
+            raise RuntimeError('No previous export manifest; review local files before preparation')
+        return 0
+    if manifest_path.is_symlink() or getattr(manifest_path, 'is_junction', lambda: False)():
+        raise RuntimeError('Export manifest must not be a symlink')
+    try:
+        previous = json.loads(manifest_path.read_text(encoding='utf-8'))
+        entries = previous['files']
+        if previous.get('source') != 'Current native Shopify theme' or previous.get('static_preview_only') is not True:
+            raise ValueError('Unknown manifest source')
+        expected = {}
+        for entry in entries:
+            rel = Path(entry['path'])
+            if rel.is_absolute() or '..' in rel.parts or not rel.parts or rel.parts[0] not in managed_dirs|managed_files:
+                raise ValueError('Unsafe export path')
+            key = rel.as_posix()
+            if key in expected:
+                raise ValueError('Duplicate export path')
+            expected[key] = entry
+        if not managed_files.issubset(expected):
+            raise ValueError('Incomplete export manifest')
+    except (ValueError, KeyError, TypeError) as error:
+        raise RuntimeError('Invalid previous export manifest; review before preparation') from error
+    for record in status_bytes.split(b'\0'):
+        if not record:
+            continue
+        if record[:2] not in (b' M', b'??'):
+            raise RuntimeError('Staged, deleted or renamed files need owner review before preparation')
+        key = record[3:].decode('utf-8')
+        if key != 'export-manifest.json' and key not in expected:
+            raise RuntimeError('Unrecognized local change needs owner review: '+key)
+    for name in managed_dirs:
+        folder = checkout/name
+        if folder.is_symlink() or getattr(folder, 'is_junction', lambda: False)():
+            raise RuntimeError('Managed directory must not be a symlink: '+name)
+        if folder.exists():
+            for item in folder.rglob('*'):
+                if item.is_symlink() or getattr(item, 'is_junction', lambda: False)() or (item.is_file() and item.relative_to(checkout).as_posix() not in expected):
+                    raise RuntimeError('Unrecognized file in export directory: '+str(item))
+    for key, entry in expected.items():
+        item = checkout/key
+        if item.is_symlink() or getattr(item, 'is_junction', lambda: False)() or not item.resolve().is_relative_to(checkout.resolve()) or not item.is_file():
+            raise RuntimeError('Missing or unsafe prepared file: '+key)
+        data = item.read_bytes()
+        if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
+            raise RuntimeError('Local edits preserved; owner review required: '+key)
+    return len(expected)
+
 parser=argparse.ArgumentParser()
 parser.add_argument('--source',default=str(Path.home()/'Desktop/exodus'))
 parser.add_argument('--repo',default=str(Path.home()/'Documents/GitHub/exodus-storefront'))
@@ -15,19 +69,19 @@ origin='https://lopoch123456-dotcom.github.io'
 assert repo.name=='exodus-storefront' and repo.parent.name=='GitHub'
 def run(cmd,cwd):
     subprocess.run(cmd,cwd=cwd,check=True)
-run(['npm.cmd','run','preview:build'],source/'storefront')
-run(['node','tools/verify-sample-search.mjs'],source/'storefront')
-run(['npm.cmd','run','check','--','--output','json'],source/'storefront')
 policy=json.loads((source/'project-management/website/assets/media-clearance.json').read_text(encoding='utf-8'))
 allowed={e['file']:e['sha256'] for e in policy['allowed_delivery_media']}
 repo.mkdir(parents=True,exist_ok=True)
 if (repo/'.git').exists():
     remote=subprocess.check_output(['git','remote','get-url','origin'],cwd=repo,text=True).strip()
     assert remote==expected_remote,'Unexpected repository remote'
-    status=subprocess.check_output(['git','status','--porcelain'],cwd=repo,text=True)
-    if status.strip(): raise RuntimeError('Review existing uncommitted changes before publishing')
+    status=subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'],cwd=repo)
+    validate_prepared_checkout(repo,status)
 elif list(repo.iterdir()):
     raise RuntimeError('Destination must be empty for initial export')
+run(['npm.cmd','run','preview:build'],source/'storefront')
+run(['node','tools/verify-sample-search.mjs'],source/'storefront')
+run(['npm.cmd','run','check','--','--output','json'],source/'storefront')
 with tempfile.TemporaryDirectory(prefix='exodus-public-') as temp:
     stage=Path(temp)
     assets=0
@@ -100,16 +154,22 @@ The owner reviews, commits and pushes manually. The script never stages, commits
 Only the native theme and approved preview assets are exported. Raw originals,
 retired model media, private reports, mail receipts, ZIP archives and dependencies
 are not included. The exporter checks the approved media SHA list and strips test
-fixture routes. It refuses unexpected remotes or uncommitted checkout changes.
+fixture routes. It refuses unexpected remotes, staged changes, or files that differ from the prior\nexport manifest. Uncommitted output may be refreshed only when every managed file\nstill matches the previous export hashes. Extra files, even ignored files inside\nmanaged folders, stop preparation for owner review.
 Never force-push or commit credentials.
 """,encoding='utf-8')
     (stage/'tools').mkdir()
     shutil.copy2(Path(__file__),stage/'tools/sync-github.py')
+    check_source=Path(__file__).with_name('verify-local-export.py')
+    if check_source.is_file():
+        shutil.copy2(check_source,stage/'tools/verify-local-export.py')
     files=[]
     for item in sorted(stage.rglob('*')):
         if item.is_file(): files.append({'path':item.relative_to(stage).as_posix(),'bytes':item.stat().st_size,'sha256':hashlib.sha256(item.read_bytes()).hexdigest()})
     manifest={'date_vancouver':datetime.now(ZoneInfo('America/Vancouver')).date().isoformat(),'source':'Current native Shopify theme','pages':pages,'approved_theme_media':assets,'static_preview_only':True,'shopify_connected':False,'files':files}
     (stage/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    if (repo/'.git').exists():
+        status=subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'],cwd=repo)
+        validate_prepared_checkout(repo,status)
     for name in ['theme','docs','tools']:
         target=repo/name
         if target.exists():

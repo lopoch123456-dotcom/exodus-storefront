@@ -122,7 +122,8 @@ document.querySelectorAll('[data-product-gallery]').forEach(gallery => {
     select(thumbs[index].dataset.galleryThumb, true);
     thumbs[index].focus();
   });
-  gallery.addEventListener('product:image', event => select(event.detail));
+  // Viewer next/previous is an explicit photo selection too.
+  gallery.addEventListener('product:image', event => select(event.detail, true));
   window.addEventListener('hashchange', () => {
     const linked = frames.find(frame => location.hash === '#' + frame.id);
     if (linked) select(linked.dataset.galleryFrame);

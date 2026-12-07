@@ -55,8 +55,12 @@ async function saveBag(form,removeKey=null){
   controls.forEach(x=>{x.element.disabled=true;});
   bagNotice(form,form.dataset.pending);
   let confirmed=false;
+  // A timed-out mutation may still reach Shopify. Abort waiting, then require
+  // a fresh server cart instead of retrying the same quantities automatically.
+  const controller=new AbortController();
+  const waitLimit=setTimeout(()=>controller.abort(),20000);
   try{
-    const response=await fetch(form.dataset.updateUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({updates})});
+    const response=await fetch(form.dataset.updateUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({updates}),signal:controller.signal});
     const data=await response.json().catch(()=>null);
     if(!response.ok){
       const detail=typeof data?.description==='string'?data.description:form.dataset.error;
@@ -66,6 +70,7 @@ async function saveBag(form,removeKey=null){
     window.location.assign(form.dataset.cartUrl);confirmed=true;
   }catch{bagNotice(form,form.dataset.networkError);form.dataset.uncertain='true';}
   finally{
+    clearTimeout(waitLimit);
     if(!confirmed){
       bagMutationPending=false;form.removeAttribute('aria-busy');
       if(form.dataset.uncertain==='true')form.querySelector('[data-cart-refresh]').hidden=false;
