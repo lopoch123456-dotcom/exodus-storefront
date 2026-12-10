@@ -2,7 +2,7 @@
 {% assign image_caption = image.alt | default: title %}
 {% if look_label != blank %}{% assign image_caption = look_label | append: ' · ' | append: image_caption %}{% endif %}
 {% if thumbnail %}
-<a href="#ProductImage-{{ section_id }}-{{ image_id }}" data-gallery-thumb="{{ image_id }}" aria-label="{{ 'product_ui.view_image' | t: number: number | escape }}{% if look_label != blank %} · {{ look_label | escape }}{% endif %}"{% if first %} aria-current="true"{% endif %}>
+<a href="#ProductImage-{{ section_id }}-{{ image_id }}" data-gallery-thumb="{{ image_id }}" aria-label="{{ 'product_ui.view_image' | t: number: number | escape }} · {{ image_caption | escape }}"{% if first %} aria-current="true"{% endif %}>
   {{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: image_caption }}
   {% if look_label != blank %}<span class="gallery-thumb-label">{{ 'catalog_look.show' | t | escape }}</span>{% endif %}
 </a>

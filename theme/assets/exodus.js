@@ -142,6 +142,22 @@ document.querySelectorAll('[data-product-variant]').forEach(select => {
     const info = select.closest('.product-info');
     const price = info.querySelector('[data-product-price]');
     const add = info.querySelector('[data-product-add]');
+    const quantity = info.querySelector('[data-product-quantity]');
+    if (quantity) {
+      const minimum = Number(option.dataset.quantityMin) || 1;
+      const increment = Number(option.dataset.quantityStep) || 1;
+      const maximum = option.dataset.quantityMax;
+      quantity.min = String(minimum);
+      quantity.step = String(increment);
+      if (maximum) quantity.max = maximum;
+      else quantity.removeAttribute('max');
+      const value = Number(quantity.value);
+      if (quantity.value.trim() === '' || !Number.isSafeInteger(value) || value < minimum ||
+          (value - minimum) % increment !== 0 || (maximum && value > Number(maximum))) {
+        quantity.value = String(minimum);
+      }
+      quantity.setCustomValidity('');
+    }
     if (price) price.textContent = option.dataset.price;
     if (add) {
       add.disabled = option.dataset.available !== 'true';
@@ -149,7 +165,7 @@ document.querySelectorAll('[data-product-variant]').forEach(select => {
     }
     const url = new URL(location.href);
     url.searchParams.set('variant', option.value);
-    history.replaceState({}, '', url);
+    history.replaceState(history.state, '', url);
     const gallery = select.closest('.product-layout').querySelector('[data-product-gallery]');
     if (gallery && option.dataset.imageId) gallery.dispatchEvent(new CustomEvent('product:image', {detail: option.dataset.imageId}));
   }

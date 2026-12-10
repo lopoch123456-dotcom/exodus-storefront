@@ -15,10 +15,10 @@
       <label for="ProductVariant">{{ 'ui.choose_option' | t | escape }}</label>
       <select id="ProductVariant" name="id" data-product-variant>
       {% for variant in product.variants %}
-        <option value="{{ variant.id }}" data-price="{{ variant.price | money_with_currency | escape }}" data-available="{{ variant.available }}" data-image-id="{{ variant.featured_image.id }}" {% if variant.id == selected_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money_with_currency }}{% unless variant.available %} {{ 'ui.sold_out_option' | t | escape }}{% endunless %}</option>
+        <option value="{{ variant.id }}" data-price="{{ variant.price | money_with_currency | escape }}" data-available="{{ variant.available }}" data-image-id="{{ variant.featured_image.id }}" data-quantity-min="{{ variant.quantity_rule.min | default: 1 }}" data-quantity-step="{{ variant.quantity_rule.increment | default: 1 }}" data-quantity-max="{{ variant.quantity_rule.max }}" {% if variant.id == selected_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money_with_currency }}{% unless variant.available %} {{ 'ui.sold_out_option' | t | escape }}{% endunless %}</option>
       {% endfor %}
       </select>
-      <label for="ProductQuantity">{{ 'ui.quantity' | t | escape }}</label><input id="ProductQuantity" name="quantity" type="number" required min="1" step="1" value="1" inputmode="numeric">
+      <label for="ProductQuantity">{{ 'ui.quantity' | t | escape }}</label><input id="ProductQuantity" data-product-quantity name="quantity" type="number" required min="{{ selected_variant.quantity_rule.min | default: 1 }}" step="{{ selected_variant.quantity_rule.increment | default: 1 }}" {% if selected_variant.quantity_rule.max != nil %}max="{{ selected_variant.quantity_rule.max }}"{% endif %} value="{{ selected_variant.quantity_rule.min | default: 1 }}" inputmode="numeric">
       <button class="button" type="submit" name="add" data-product-add data-available-label="{{ 'ui.add_bag' | t | escape }}" data-sold-out-label="{{ 'ui.sold_out' | t | escape }}" {% unless selected_variant.available %}disabled{% endunless %}>{% if selected_variant.available %}{{ 'ui.add_bag' | t | escape }}{% else %}{{ 'ui.sold_out' | t | escape }}{% endif %}</button>
       {% if form.errors %}{{ form.errors | default_errors }}{% endif %}<p data-preview-status role="status"></p>
     {% endform %}
